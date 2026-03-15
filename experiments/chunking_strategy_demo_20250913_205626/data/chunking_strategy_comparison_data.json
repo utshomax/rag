@@ -1,0 +1,99 @@
+{
+  "config": {
+    "name": "Chunking Strategy Comparison",
+    "description": "Compare different chunking strategies with comprehensive visualization",
+    "chunking": {
+      "type": "recursive",
+      "chunk_size": 1024
+    },
+    "visualization": {
+      "enable_terminal_viz": true,
+      "enable_html_generation": true,
+      "generate_comparison_report": true,
+      "theme": "pastel",
+      "output_dir": "viz_output",
+      "save_individual_chunks": true,
+      "save_comparison_charts": true,
+      "include_chunk_statistics": true,
+      "include_text_preview": true,
+      "preview_length": 100,
+      "html_title_prefix": "Chunking Visualization",
+      "embed_css": true
+    },
+    "experiment_params": {
+      "focus": "strategy_comparison"
+    }
+  },
+  "text_length": 742,
+  "alternative_configs": [
+    "token_small",
+    "sentence_balanced"
+  ],
+  "results": [
+    {
+      "chunker_type": "recursive",
+      "total_chunks": 1,
+      "metadata": {
+        "chunker_type": "recursive",
+        "chunk_size": 1024,
+        "has_custom_rules": false,
+        "total_chunks": 1
+      },
+      "chunks": [
+        {
+          "text": "The rise of artificial intelligence has transformed numerous industries and continues \n    to reshape how we approach complex problems. Machine learning algorithms can now \n    process vast amounts of data to identify patterns that would be impossible for humans \n    to detect manually. Deep learning, in particular, has shown remarkable success in \n    areas such as computer vision, natural language processing, and speech recognition.\n    \n    However, as AI systems become more sophisticated, questions about transparency, \n    accountability, and bias become increasingly important. Ensuring that these systems \n    are fair, explainable, and aligned with human values is crucial for their widespread \n    adoption and societal benefit.",
+          "token_count": 742,
+          "start_index": 0,
+          "end_index": 742
+        }
+      ]
+    },
+    {
+      "chunker_type": "token_small",
+      "total_chunks": 2,
+      "metadata": {
+        "chunker_type": "token",
+        "chunk_size": 512,
+        "chunk_overlap": 50,
+        "total_chunks": 2
+      },
+      "chunks": [
+        {
+          "text": "The rise of artificial intelligence has transformed numerous industries and continues \n    to reshape how we approach complex problems. Machine learning algorithms can now \n    process vast amounts of data to identify patterns that would be impossible for humans \n    to detect manually. Deep learning, in particular, has shown remarkable success in \n    areas such as computer vision, natural language processing, and speech recognition.\n    \n    However, as AI systems become more sophisticated, questions abou",
+          "token_count": 512,
+          "start_index": 0,
+          "end_index": 512
+        },
+        {
+          "text": " systems become more sophisticated, questions about transparency, \n    accountability, and bias become increasingly important. Ensuring that these systems \n    are fair, explainable, and aligned with human values is crucial for their widespread \n    adoption and societal benefit.",
+          "token_count": 280,
+          "start_index": 462,
+          "end_index": 742
+        }
+      ]
+    },
+    {
+      "chunker_type": "sentence_balanced",
+      "total_chunks": 1,
+      "metadata": {
+        "chunker_type": "sentence",
+        "chunk_size": 1024,
+        "total_chunks": 1
+      },
+      "chunks": [
+        {
+          "text": "The rise of artificial intelligence has transformed numerous industries and continues \n    to reshape how we approach complex problems. Machine learning algorithms can now \n    process vast amounts of data to identify patterns that would be impossible for humans \n    to detect manually. Deep learning, in particular, has shown remarkable success in \n    areas such as computer vision, natural language processing, and speech recognition.\n    \n    However, as AI systems become more sophisticated, questions about transparency, \n    accountability, and bias become increasingly important. Ensuring that these systems \n    are fair, explainable, and aligned with human values is crucial for their widespread \n    adoption and societal benefit.",
+          "token_count": 742,
+          "start_index": 0,
+          "end_index": 742
+        }
+      ]
+    }
+  ],
+  "visualizations": [
+    "experiments/chunking_strategy_demo_20250913_205626/visualizations/chunking_strategy_comparison_recursive_1.html",
+    "experiments/chunking_strategy_demo_20250913_205626/visualizations/chunking_strategy_comparison_token_small_2.html",
+    "experiments/chunking_strategy_demo_20250913_205626/visualizations/chunking_strategy_comparison_sentence_balanced_3.html"
+  ],
+  "timestamp": "2025-09-13T20:56:26.260630"
+}

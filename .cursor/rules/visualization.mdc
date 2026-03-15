@@ -1,0 +1,66 @@
+---
+globs: visualization/*.py,**/visualizations/**/*
+---
+
+# Visualization Standards
+
+All visualization code must follow these patterns for consistency and maintainability:
+
+## Visualization Module Structure
+
+- **Base Classes**: Abstract interfaces for different visualization types
+- **Implementations**: Specific visualization engines (Plotly, Matplotlib, etc.)
+- **Configuration**: Immutable config objects for visualization parameters
+- **Functional Interface**: Top-level functions for easy visualization creation
+
+## File Organization
+
+```
+visualization/
+├── __init__.py         # Public exports
+├── chunker_viz.py      # Chunking strategy visualizations
+├── experiment_viz.py   # Experiment result visualizations
+└── base_viz.py         # Abstract base classes (if needed)
+```
+
+## Output Standards
+
+- **HTML Format**: Prefer interactive HTML outputs over static images
+- **Self-Contained**: Generated HTML should include all dependencies (CSS, JS)
+- **Responsive Design**: Visualizations should work on different screen sizes
+- **Accessibility**: Include proper titles, labels, and descriptions
+
+## Configuration Integration
+
+- Use configuration objects to control visualization parameters
+- Reference [visualization_config.py](mdc:config/visualization_config.py) for standard patterns
+- Support theme customization (colors, fonts, layout)
+- Enable export format selection (HTML, PNG, SVG)
+
+## Data Handling
+
+- Accept structured data formats (DataFrames, dictionaries with consistent schemas)
+- Validate input data and provide clear error messages
+- Support both single visualizations and comparative analyses
+- Handle missing or incomplete data gracefully
+
+## Naming Conventions
+
+- Visualization functions: `visualize_*` or `plot_*` prefix
+- Configuration classes: `*VisualizationConfig` suffix
+- Output files: descriptive names with visualization type and timestamp
+- CSS/styling classes: kebab-case following web standards
+
+## Integration Points
+
+- Work seamlessly with experiment output data formats
+- Support embedding in Jupyter notebooks and standalone HTML
+- Provide hooks for custom styling and branding
+- Enable programmatic generation for batch processing
+
+## Performance Considerations
+
+- Optimize for large datasets with sampling or aggregation
+- Use appropriate visualization libraries for data size
+- Include loading indicators for complex visualizations
+- Provide fallback options for resource-constrained environments

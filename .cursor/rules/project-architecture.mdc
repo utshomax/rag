@@ -1,0 +1,52 @@
+---
+alwaysApply: true
+---
+
+# RAG System Architecture Guide
+
+This is a functional programming-focused RAG (Retrieval-Augmented Generation) system built with Chonkie and LlamaIndex. Follow these architectural principles:
+
+## Core Principles
+
+- **Functional Programming First**: Prefer pure functions, immutability, and composition over OOP hierarchies
+- **Configuration-Driven**: All components (chunkers, embeddings, vector stores) are configurable via config objects
+- **SOLID Principles**: Write code that strictly follows SOLID principles, keeping it concise and modular
+- **Immutable Data Structures**: Use `@dataclass(frozen=True)` for all configuration and result objects
+- **Factory Pattern**: Use factory classes for component creation based on configuration
+
+- **Builder Pattern**: Use builder pattern for complex object creation
+
+ALl the modules works independently and can be used independently.
+Do not create a single class that combines all the modules.
+KEEP THE MODULES INDEPENDENT.
+
+## Project Structure
+
+```
+rag/
+├── chunkers/          # Chonkie-based chunking strategies
+├── embeddings/        # Embedding model integrations
+├── vector_stores/     # Multiple vector database implementations
+├── retrieval/         # Retrieval methods using LlamaIndex
+├── rag_pipeline/      # Complete pipeline orchestration
+├── config/            # Configuration management
+├── visualization/     # Experiment visualization tools
+└── experiments/       # Individual experiments (timestamped dirs)
+```
+
+## Component Architecture Pattern
+
+Each major component follows this structure:
+
+- `base.py`: Abstract base classes, factories, and functional interfaces
+- `implementations.py`: Concrete wrapper implementations
+- `__init__.py`: Clean exports with `__all__` declaration
+
+## Key Dependencies
+
+- **chonkie**: Advanced chunking with embedding support
+- **llama-index**: RAG framework for retrieval and generation
+- **chromadb**, **faiss-cpu**: Vector databases
+- **sentence-transformers**: Embedding models (via Chonkie)
+
+Refer to [CLAUDE.md](mdc:CLAUDE.md) for detailed architecture documentation.

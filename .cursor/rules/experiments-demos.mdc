@@ -1,0 +1,61 @@
+---
+alwaysApply: false
+---
+
+# Experiments and Demos Standards
+
+All experimental and demonstration code must follow these patterns:
+
+## Demo Files (`demo_*.py`)
+
+- Keep demos focused on single component showcase
+- Use clear, descriptive variable names and add explanatory comments
+- Include practical examples that users can run immediately
+- Structure: imports → config setup → component creation → demonstration → results display
+
+## Experiment Structure
+
+Experiments should be organized in timestamped directories:
+
+```
+experiments/
+└── experiment_name_YYYYMMDD_HHMMSS/
+    ├── data/           # Raw experiment data (JSON)
+    ├── reports/        # Generated markdown reports
+    ├── visualizations/ # HTML/image outputs
+    └── config.py       # Experiment configuration (optional)
+```
+
+## Configuration Examples
+
+- Use [config/examples.py](mdc:config/examples.py) for reusable configuration patterns
+- Create meaningful configuration names (e.g., `SMALL_TOKEN_CONFIG`, `SEMANTIC_EMBEDDING_CONFIG`)
+- Include comments explaining configuration choices and trade-offs
+
+## Reproducibility Requirements
+
+- Set fixed random seeds for consistent results: `random.seed(42)`
+- Document dependencies and versions in experiment directories
+- Include data source information and preprocessing steps
+- Use configuration-driven approach to enable easy parameter variations
+
+## Output Standards
+
+- Generate structured data in JSON format for programmatic analysis
+- Create human-readable markdown reports with key findings
+- Include visualizations when appropriate (HTML preferred for interactivity)
+- Log experiment parameters and results for comparison
+
+## Code Organization
+
+- Keep experiment code modular and reusable
+- Extract common experiment utilities to shared modules
+- Use functional composition for experiment pipelines
+- Include error handling and graceful failure modes
+
+## Documentation
+
+- Add clear docstrings explaining experiment purpose and methodology
+- Include usage examples and expected outputs
+- Document any external dependencies or setup requirements
+- Reference related experiments and configurations in comments

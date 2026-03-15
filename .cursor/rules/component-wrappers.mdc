@@ -1,0 +1,71 @@
+---
+alwaysApply: false
+---
+
+# Component Wrapper Standards
+
+All component modules (chunkers, embeddings, vector_stores, retrieval) must follow these patterns:
+
+## Base Classes Structure
+
+Every `base.py` file must include:
+
+- **Result Classes**: Immutable dataclasses for operation results (e.g., `ChunkResult`, `EmbeddingResult`)
+- **Abstract Base Class**: ABC with `@abstractmethod` for core operations
+- **Factory Class**: For component instantiation with registration system
+- **Functional Interface**: Top-level functions for configuration-driven usage
+
+## Wrapper Classes
+
+Implementation classes must:
+
+- Inherit from the appropriate base class (e.g., `BaseChunker`)
+- Use "Wrapper" suffix (e.g., `TokenChunkerWrapper`, `SentenceTransformersEmbeddingWrapper`)
+- Implement all abstract methods from base class
+- Include `get_*_info()` method returning configuration metadata
+
+## Result Objects
+
+- Use `@dataclass(frozen=True)` for all result objects
+- Include both data and metadata fields
+- Add convenient `@property` methods for common calculations
+- Example: `@property def dimension(self) -> int:` for embedding results
+
+## Factory Registration
+
+Every factory class must provide:
+
+```python
+@classmethod
+def register(cls, name: str, wrapper_class: type):
+    """Register a wrapper class with a name."""
+
+@classmethod
+def create_*(cls, type: str, **kwargs) -> BaseClass:
+    """Create instance based on type and configuration."""
+
+@classmethod
+def list_available_*(cls) -> List[str]:
+    """List all registered types."""
+```
+
+## Functional Interfaces
+
+Provide functional alternatives to factory usage:
+
+- `create_*_from_config(config: Dict[str, Any]) -> BaseClass`
+- `*_functional(config: Dict[str, Any], input_data) -> ResultClass`
+
+## Module Exports
+
+In `__init__.py`:
+
+- Import all public classes and functions
+- Define explicit `__all__` list
+- Keep imports organized and minimal
+
+## Integration Patterns
+
+- Wrap external libraries (Chonkie, LlamaIndex) with consistent interfaces
+- Handle library-specific errors and convert to domain exceptions
+- Maintain backward compatibility when adding new wrapper types

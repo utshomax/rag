@@ -1,0 +1,70 @@
+---
+alwaysApply: false
+---
+
+# Naming Conventions
+
+Follow these naming conventions consistently throughout the codebase:
+
+## Python Naming Standards
+
+### Classes
+
+- **CamelCase** for all class names
+- **Suffixes**: Use descriptive suffixes for class types:
+  - `Config` for configuration classes (e.g., `ChunkingConfig`)
+  - `Wrapper` for implementation wrapper classes (e.g., `TokenChunkerWrapper`)
+  - `Factory` for factory classes (e.g., `ChunkerFactory`)
+  - `Result` for result/return value classes (e.g., `ChunkResult`, `EmbeddingResult`)
+  - `Base` prefix for abstract base classes (e.g., `BaseChunker`)
+
+### Functions and Variables
+
+- **snake_case** for all functions, methods, and variables
+- **Descriptive names**: Use clear, descriptive names over abbreviations
+- **Functional prefixes**:
+  - `create_*_from_config` for configuration-driven factory functions
+  - `*_functional` for pure functional interfaces
+  - `get_*_info` for metadata/information methods
+
+### Constants
+
+- **UPPER_SNAKE_CASE** for module-level constants
+- Group related constants in configuration files
+- Use descriptive names: `DEFAULT_CHUNK_SIZE` not `DEFAULT_SIZE`
+
+## API Field Names
+
+- Use **camelCase** for API model fields (following user preference)
+- Examples: `resourceType`, `preferredResources`, `chunkSize`
+- Maintain consistency with external API standards
+
+## File and Directory Names
+
+- **snake_case** for all Python files: `chunking_configs.py`
+- **kebab-case** for directories when multiple words: `vector-stores/` (if needed)
+- **Descriptive names**: Files should clearly indicate their purpose
+
+## Module and Package Names
+
+- **snake_case** for package/module names
+- **Singular nouns** for packages: `chunker/`, `embedding/`, `retrieval/`
+- **Plural for collections**: `experiments/`, `visualizations/`
+
+## Experiment and Output Names
+
+- **Timestamps**: Use `YYYYMMDD_HHMMSS` format for experiment directories
+- **Descriptive prefixes**: `chunking_strategy_demo_20250913_205626`
+- **File extensions**: `.json` for data, `.md` for reports, `.html` for visualizations
+
+## Import Aliases
+
+- **Standard aliases**: `import numpy as np`, `import pandas as pd`
+- **Avoid ambiguous aliases**: Don't use single letters except for standard cases
+- **Module prefixes**: Use meaningful prefixes for local modules
+
+## Error and Exception Names
+
+- **CamelCase** ending with `Error` or `Exception`
+- **Descriptive**: `ChunkerNotFoundError`, `InvalidConfigurationError`
+- **Consistent hierarchy**: Inherit from appropriate base exception classes

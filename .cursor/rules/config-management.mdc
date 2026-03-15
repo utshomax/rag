@@ -1,0 +1,50 @@
+---
+alwaysApply: false
+---
+
+# Configuration Management Standards
+
+All configuration classes in the `config/` directory must follow these patterns:
+
+## Configuration Classes
+
+- Use `@dataclass(frozen=True)` for all config classes
+- Name all config classes with "Config" suffix (e.g., `ChunkingConfig`, `EmbeddingConfig`)
+- Use camelCase for API model field names (e.g., `resourceType`, `preferredResources`)
+
+## Required Methods
+
+Every config class must implement:
+
+```python
+def to_dict(self) -> Dict[str, Any]:
+    """Convert config to dictionary for serialization."""
+
+@classmethod
+def from_dict(cls, data: Dict[str, Any]) -> "ConfigClass":
+    """Create config from dictionary."""
+```
+
+## Type Safety
+
+- All fields must have proper type annotations
+- Use `Optional[Type]` for optional fields with default `None`
+- Use `Union[Type1, Type2]` for fields accepting multiple types
+
+## Configuration Structure
+
+- Keep config classes focused on single responsibility
+- Nested configs should reference other config classes, not dictionaries
+- Example: `embedding: EmbeddingConfig` not `embedding: Dict[str, Any]`
+
+## Validation
+
+- Add property methods for computed values (e.g., `@property def dimension(self) -> int:`)
+- Include validation logic in `from_dict()` when needed
+- Provide clear error messages for invalid configurations
+
+## Import Organization
+
+- Import all related config classes in `base_config.py`
+- Re-export through `__init__.py` with clean `__all__` list
+- Use relative imports: `from .chunking_configs import ChunkingConfig`
